@@ -1,9 +1,5 @@
 # Adrenaless
 
-Prevents AMD Adrenalin from crashing while a game is running
-
-## Use
-
 1. Download the `.cmd` file from the [latest release](https://github.com/poolfullofmilk/Adrenaless/releases/latest)
 2. Double click it. It saves itself to `%AppData%\Adrenaless` and adds Adrenaless to the Start menu, so the download can be deleted
 3. Pick an option and accept the admin prompt when it asks
