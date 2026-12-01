@@ -59,3 +59,11 @@ Windows PowerShell 5.1. `Adrenaless.cmd -Status` needs no admin and is the smoke
 Shells started from the Claude desktop app run inside its app package, and Windows gives a packaged app a private copy of `HKCU` and of `%AppData%`. Registry writes from those shells, and from elevated processes they start, land in that copy only: they read back fine there but AMD and every other program never see them. Files written under `%AppData%` go to `%LocalAppData%\Packages\Claude_*\LocalCache\Roaming`, and a shortcut created from there points at that folder. The repository and `%Temp%` are shared. To test for real, launch through `explorer.exe`, which starts the process outside the package, and have it write its output to a file under `%Temp%`.
 
 That is also why the installer replaces a Start menu entry whose target is not `$InstallPath` instead of only creating a missing one.
+
+## Every Repository Of The Owner's
+
+The owner's rules of 1 December 2026, the same section in every repository's `CLAUDE.md`:
+
+- The README matches the owner's other repositories: the title, at most one picture (a screenshot or the demo, nothing else), then `Features`, `Quick start`, `⚠️ Important` and `Technical details`, a handful of short bullets each with no end punctuation. Every Features bullet starts with a verb (`Keeps`, `Shows`). The last Technical details bullet is the licence, `MIT, see [LICENSE.txt](LICENSE.txt)`. A downloaded exe gets this Important line word for word: `Windows may warn on the first run since the app is not signed: More info, then Run anyway`.
+- The repository's description on GitHub is one or two sentences: what the app is, then what it does best.
+- One workflow run stays visible in Actions. After every push, cancel the runs it started and delete them (`gh run cancel <id>`, `gh run delete <id>`); a run that makes a release, such as a tag's, finishes first. Then delete every run but the newest: `gh run list -L 100 --json databaseId -q '.[1:][].databaseId' | xargs -rn1 gh run delete`.
